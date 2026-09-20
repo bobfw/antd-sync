@@ -1,9 +1,15 @@
 import type { CSSInterpolation, CSSObject } from '@ant-design/cssinjs'
 import { useStyleRegister } from '@ant-design/cssinjs'
 import { merge } from '@formily/shared'
-import { theme as AntdTheme } from 'antd'
 import type { ComponentTokenMap, GlobalToken } from 'antd/es/theme/interface'
-import { useConfig } from './hooks'
+import {
+  Fragment,
+  createElement,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+import { useConfig, useToken } from './hooks'
 
 export type OverrideComponent = keyof ComponentTokenMap | (string & {})
 
@@ -59,7 +65,7 @@ export const genCommonStyle = (
   }
 }
 export type UseComponentStyleResult = [
-  (node: React.ReactElement) => React.ReactElement,
+  (node: ReactNode) => ReactElement,
   string
 ]
 
@@ -71,13 +77,13 @@ export const genStyleHook = <ComponentName extends OverrideComponent>(
   ) => CSSInterpolation
 ) => {
   return (prefixCls: string): UseComponentStyleResult => {
-    const { theme, token, hashId } = AntdTheme.useToken()
+    const { theme, token, hashId } = useToken()
     const { getPrefixCls, iconPrefixCls, csp } = useConfig()
     const rootPrefixCls = getPrefixCls()
     useStyleRegister(
       {
         nonce: csp?.nonce,
-        theme: theme as any,
+        theme,
         token,
         hashId,
         path: ['formily-antd', component, prefixCls, iconPrefixCls],
@@ -85,7 +91,7 @@ export const genStyleHook = <ComponentName extends OverrideComponent>(
       () => {
         const componentCls = `.${prefixCls}`
         const mergedToken: TokenWithCommonCls<GlobalToken> = merge(token, {
-          ...token['Form'], // Merge the antd form token
+          ...token['Form'],
           componentCls,
           prefixCls,
           iconCls: `.${iconPrefixCls}`,
@@ -101,7 +107,10 @@ export const genStyleHook = <ComponentName extends OverrideComponent>(
         return [genCommonStyle(token, prefixCls), styleInterpolation]
       }
     )
-    const wrapSSR = (node: React.ReactElement): React.ReactElement => node
+
+    const wrapSSR = (node: ReactNode): ReactElement =>
+      isValidElement(node) ? node : createElement(Fragment, null, node)
+
     return [wrapSSR, hashId]
   }
 }

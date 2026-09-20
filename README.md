@@ -67,3 +67,7 @@ This project exists thanks to all the people who contribute.
 
 Formily is open source software licensed as
 [MIT](./LICENSE.md).
+
+## LuminaryWorks note
+
+See [LUMINARYWORKS.md](./LUMINARYWORKS.md). Your Drawer `-section` selector / `usePrefixCls` fixes were merged into [`@luminaryworks/formily-antd-v6`](https://www.npmjs.com/package/@luminaryworks/formily-antd-v6) and validated in **DataLuminary DataView** (`antd@6.6.4` + React 19). Upstream: https://github.com/formilyjs/antd/pull/61
