@@ -30,10 +30,6 @@ type FormDrawerRenderer =
 
 type DrawerTitle = string | number | React.ReactElement
 
-type EventType =
-  | React.KeyboardEvent<HTMLDivElement>
-  | React.MouseEvent<HTMLDivElement | HTMLButtonElement>
-
 const isDrawerTitle = (props: any): props is DrawerTitle => {
   return (
     isNum(props) || isStr(props) || isBool(props) || React.isValidElement(props)
@@ -58,7 +54,7 @@ export interface IFormDrawer {
 
 export interface IDrawerProps extends DrawerProps {
   onClose?: (
-    e: Parameters<NonNullable<DrawerProps['onClose']>>[0]
+    e: Parameters<NonNullable<DrawerProps['onClose']>>[0],
   ) => void | boolean
   loadingText?: React.ReactNode
 }
@@ -72,20 +68,20 @@ interface IEnv {
 export function FormDrawer(
   title: IDrawerProps,
   id: string,
-  renderer: FormDrawerRenderer
+  renderer: FormDrawerRenderer,
 ): IFormDrawer
 export function FormDrawer(
   title: IDrawerProps,
-  id: FormDrawerRenderer
+  id: FormDrawerRenderer,
 ): IFormDrawer
 export function FormDrawer(
   title: DrawerTitle,
   id: string,
-  renderer: FormDrawerRenderer
+  renderer: FormDrawerRenderer,
 ): IFormDrawer
 export function FormDrawer(
   title: DrawerTitle,
-  id: FormDrawerRenderer
+  id: FormDrawerRenderer,
 ): IFormDrawer
 export function FormDrawer(title: any, id: any, renderer?: any): IFormDrawer {
   if (isFn(id) || React.isValidElement(id)) {
@@ -142,7 +138,7 @@ export function FormDrawer(title: any, id: any, renderer?: any): IFormDrawer {
       env.promise = new Promise(async (resolve, reject) => {
         try {
           props = await loading(drawer.loadingText, () =>
-            applyMiddleware(props, env.openMiddlewares)
+            applyMiddleware(props, env.openMiddlewares),
           )
           env.form =
             env.form ||
@@ -177,7 +173,7 @@ export function FormDrawer(title: any, id: any, renderer?: any): IFormDrawer {
 const DrawerExtra: ReactFC = (props) => {
   const ref = useRef<HTMLDivElement>(null)
   const [extra, setExtra] = useState<HTMLDivElement>()
-  const extraRef = useRef<HTMLDivElement>()
+  const extraRef = useRef<HTMLDivElement | undefined>(undefined)
   const prefixCls = usePrefixCls('drawer')
   useLayoutEffect(() => {
     const content = ref.current
@@ -186,7 +182,7 @@ const DrawerExtra: ReactFC = (props) => {
     if (content) {
       if (!extraRef.current) {
         extraRef.current = content.querySelector(
-          `.${prefixCls}-extra`
+          `.${prefixCls}-extra`,
         ) as HTMLDivElement
         if (!extraRef.current) {
           extraRef.current = document.createElement('div')
@@ -210,14 +206,14 @@ const DrawerExtra: ReactFC = (props) => {
 const DrawerFooter: ReactFC = (props) => {
   const ref = useRef<HTMLDivElement>(null)
   const [footer, setFooter] = useState<HTMLDivElement>()
-  const footerRef = useRef<HTMLDivElement>()
+  const footerRef = useRef<HTMLDivElement | undefined>(undefined)
   const prefixCls = usePrefixCls('drawer')
   useLayoutEffect(() => {
     const content = ref.current?.closest(`.${prefixCls}-section`)
     if (content) {
       if (!footerRef.current) {
         footerRef.current = content.querySelector(
-          `.${prefixCls}-footer`
+          `.${prefixCls}-footer`,
         ) as HTMLDivElement
         if (!footerRef.current) {
           footerRef.current = document.createElement('div')

@@ -1,67 +1,112 @@
-> **注意：** 原 [@formily/antd](https://github.com/formilyjs/antd) 已不再维护。本仓库紧随 antd 活跃版本迭代，故名 `sync`。当前同步 **antd v6**。  
-> **安装：** `pnpm install formily-antd-sync`
->
-> 从 `@formily/antd-v5` 迁移？在 `package.json` 中加入以下配置，无需修改任何 import：
->
-> ```json
-> "@formily/antd-v5": "npm:formily-antd-sync@latest"
-> ```
+# formily-antd-sync
 
-[English](./README.md) | 简体中文
+[![npm](https://img.shields.io/npm/v/formily-antd-sync.svg)](https://www.npmjs.com/package/formily-antd-sync)
+[![downloads](https://img.shields.io/npm/dm/formily-antd-sync.svg)](https://www.npmjs.com/package/formily-antd-sync)
+[![license](https://img.shields.io/npm/l/formily-antd-sync.svg)](https://github.com/bobfw/antd-sync/blob/master/LICENSE.md)
 
-<p align="center">
-<img src="https://img.alicdn.com/tfs/TB1fHhZu4D1gK0jSZFyXXciOVXa-2500-1200.png">
-<img src="https://img.shields.io/npm/dt/formily-antd-sync"/>
-<img src="https://img.shields.io/npm/dm/formily-antd-sync"/>
-<a href="https://www.npmjs.com/package/formily-antd-sync"><img src="https://img.shields.io/npm/v/formily-antd-sync.svg"></a>
-<a href="https://codecov.io/gh/formilyjs/antd">
-  <img src="https://codecov.io/gh/formilyjs/antd/branch/master/graph/badge.svg?token=3V9RU8Wh9d"/>
-</a>
-<img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"/>
-<a href="https://github.com/actions-cool/issues-helper">
-  <img src="https://img.shields.io/badge/using-issues--helper-blueviolet"/>
-</a>
-</p>
+[English](https://github.com/bobfw/antd-sync/blob/master/README.md) | 简体中文
 
----
+适配**最新版 Ant Design** 的 [Formily](https://github.com/alibaba/formily) 组件库，当前支持 **antd 6**。
 
-## 概要
+官方的 [`@formily/antd`](https://github.com/alibaba/formily)（antd 4）和 [`@formily/antd-v5`](https://github.com/formilyjs/antd)（antd 5）都已停止维护。本包 API 与它们一致，可以直接替换，并且会跟进 antd 后续的每个大版本，故名 `sync`。
 
-这是一个结合了 Formily & Ant Design 的超酷组件库.
+## 从 `@formily/antd` 或 `@formily/antd-v5` 迁移
 
-## 特性
+**1. 给旧包名起别名。** 在 `package.json` 里按你现在用的包名加入下面的配置，代码里的 import 都不用改：
 
-- 🖼 可设计，借助 Form Builder 可以快速搭建表单
-- 🚀 高性能，字段分布式渲染，大大减轻 React 渲染压力
-- 💡 支持 Ant Design/Fusion Next 组件体系
-- 🎨 JSX 标签化写法/JSON Schema 数据驱动方案无缝迁移过渡
-- 🏅 副作用逻辑独立管理，涵盖各种复杂联动校验逻辑
-- 🌯 支持各种表单复杂布局方案
+```json
+{
+  "dependencies": {
+    "@formily/antd-v5": "npm:formily-antd-sync@latest"
+  }
+}
+```
 
-## 表单设计器
+```json
+{
+  "dependencies": {
+    "@formily/antd": "npm:formily-antd-sync@latest"
+  }
+}
+```
 
-![https://designable-antd.formilyjs.org/](https://img.alicdn.com/imgextra/i3/O1CN01xAJj1y1wcGzXYc1Uq_!!6000000006328-2-tps-2980-1740.png)
+**2. 升级 antd** 到本包要求的版本：
 
-## 官网
+```bash
+pnpm add antd@6 @ant-design/icons@6
+```
 
-https://antd5.formilyjs.org
+antd 自身的变化请看 [antd v6 迁移指南](https://ant.design/docs/react/migration-v6-cn)。从 `@formily/antd` 迁移的话，请先看 [antd v5 迁移指南](https://5x.ant.design/docs/react/migration-v5-cn)。
 
-## 生态产品
+**3. 注意以下差异：**
 
-- [formily](https://github.com/alibaba/formily)
-- [formilyjs](https://github.com/formilyjs)
-- [designable](https://github.com/alibaba/designable)
+- **需要 React 18 及以上**，不再支持 React 16、17。
+- **只能从包的根路径导入。** `@formily/antd-v5/esm/...`、`@formily/antd/lib/...` 这类深层路径已经无法解析，需要改成 `import { ... } from '@formily/antd-v5'`。
+- **仅 ESM**，见下文[仅 ESM](#仅-esm)。
 
-## 如何贡献?
+从 `@formily/antd`（antd 4）迁移的话，还要注意：
 
-- [Contribute document](https://formilyjs.org/zh-CN/guide/contribution)
+- **用 dayjs 替代了 moment。** `DatePicker`、`TimePicker` 的值是 dayjs 对象。
+- **没有样式文件了。** 样式在运行时注入（CSS-in-JS），请删掉 `@formily/antd/esm/style`、`@formily/antd/dist/antd.css` 之类的样式引入，以及 `babel-plugin-import` 的样式配置。
 
-## 贡献者
+除此之外，组件名、props、Schema 写法都保持不变。
 
-This project exists thanks to all the people who contribute.
-<a href="https://github.com/formilyjs/antd/graphs/contributors"><img src="https://contrib.rocks/image?repo=formilyjs/antd" /></a>
+## 版本策略
 
-## LICENSE
+| formily-antd-sync | antd | React  | Formily |
+| ----------------- | ---- | ------ | ------- |
+| 当前版本          | 6.x  | 18、19 | 2.x     |
 
-Formily is open source software licensed as
-[MIT](./LICENSE.md).
+antd 发布新的大版本后，本包会以一个新的大版本跟进。旧版 antd 不会并行维护；如果需要停留在旧版 antd，请锁定本包的版本。
+
+## 安装（新项目）
+
+```bash
+pnpm add formily-antd-sync antd @formily/core @formily/react dayjs
+```
+
+npm ≥ 7 和 pnpm 会自动安装其余的 peer 依赖（`@formily/*`、`@ant-design/icons`、`@ant-design/cssinjs`、`clsx`）。用 yarn 的话需要手动安装。
+
+```tsx
+import { createForm } from '@formily/core'
+import { Field } from '@formily/react'
+import { Form, FormItem, Input, Submit } from 'formily-antd-sync'
+
+const form = createForm()
+
+export default () => (
+  <Form form={form} layout="vertical">
+    <Field
+      name="username"
+      title="用户名"
+      required
+      decorator={[FormItem]}
+      component={[Input]}
+    />
+    <Submit onSubmit={console.log}>提交</Submit>
+  </Form>
+)
+```
+
+组件和 API 请参考 [`@formily/antd-v5` 文档](https://antd5.formilyjs.org)，同样适用。
+
+## 仅 ESM
+
+本包只发布 ES Module，不提供 CommonJS 产物。
+
+- Vite、webpack、Rspack、Next.js 等打包工具照常使用即可。
+- `require()` 仅在 Node.js ≥ 22（`require(esm)`）下可用。
+- 用 Jest 的话，要么开启 ESM 模式，要么在 `transformIgnorePatterns` 里放行本包。Vitest 无需配置。
+
+## 开发
+
+```bash
+pnpm install
+pnpm start       # 文档和示例：http://localhost:8000
+pnpm test
+pnpm build
+```
+
+## 许可证
+
+[MIT](https://github.com/bobfw/antd-sync/blob/master/LICENSE.md)

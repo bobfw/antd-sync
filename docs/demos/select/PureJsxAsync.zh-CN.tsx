@@ -12,7 +12,7 @@ import React from 'react'
 
 const useAsyncDataSource = (
   pattern: FormPathPattern,
-  service: (field: FieldType) => Promise<FieldDataSource>
+  service: (field: FieldType) => Promise<FieldDataSource>,
 ) => {
   onFieldReact(pattern, (field: FieldType) => {
     field.loading = true
@@ -20,7 +20,7 @@ const useAsyncDataSource = (
       action.bound?.((data) => {
         field.dataSource = data
         field.loading = false
-      })
+      }),
     )
   })
 }

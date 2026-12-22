@@ -45,12 +45,12 @@ const mapDateFormat = function () {
 const InternalDatePicker = connect(
   AntdDatePicker,
   mapProps(mapDateFormat()),
-  mapReadPretty(PreviewText.DatePicker)
+  mapReadPretty(PreviewText.DatePicker),
 )
 const RangePicker = connect(
   AntdDatePicker.RangePicker,
   mapProps(mapDateFormat()),
-  mapReadPretty(PreviewText.DateRangePicker)
+  mapReadPretty(PreviewText.DateRangePicker),
 )
 export const DatePicker = Object.assign(InternalDatePicker, {
   RangePicker,

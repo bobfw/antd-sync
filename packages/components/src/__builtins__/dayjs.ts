@@ -6,7 +6,7 @@ export function dayjsable(value: ConfigType[], format?: string): Dayjs[]
 
 export function dayjsable(
   value: ConfigType | ConfigType[],
-  format?: string
+  format?: string,
 ): any {
   if (!value) return value
   if (Array.isArray(value)) {
@@ -27,7 +27,7 @@ export function dayjsable(
 export const formatDayjsValue = (
   value: any,
   format: any,
-  placeholder?: string
+  placeholder?: string,
 ): string | string[] => {
   const validFormatDate = (date: any, format: any) => {
     if (typeof date === 'number') {

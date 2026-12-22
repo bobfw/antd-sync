@@ -1,6 +1,6 @@
 {
   "name": "formily-antd-sync",
-  "version": "0.0.7",
+  "version": "6.0.0",
   "homepage": "https://github.com/bobfw/antd-sync#readme",
   "bugs": {
     "url": "https://github.com/bobfw/antd-sync/issues"
@@ -10,50 +10,43 @@
     "url": "git+https://github.com/bobfw/antd-sync.git"
   },
   "license": "MIT",
-  "sideEffects": [
-    "esm/*.js",
-    "esm/*.mjs",
-    "lib/*.js",
-    "src/*.ts",
-    "*.less",
-    "*.scss",
-    "**/*/style.js"
-  ],
+  "sideEffects": false,
   "exports": {
     ".": {
-      "import": "./esm/index.mjs",
-      "require": "./lib/index.js",
-      "types": "./esm/index.d.ts"
+      "types": "./esm/index.d.ts",
+      "default": "./esm/index.mjs"
     },
     "./package.json": "./package.json"
   },
-  "main": "lib/index.js",
-  "module": "esm/index.mjs",
+  "files": [
+    "esm"
+  ],
+  "main": "esm/index.mjs",
   "types": "esm/index.d.ts",
   "scripts": {
-    "build": "tsdown && tsc --project tsconfig.build.json"
+    "build": "tsdown && tsrs --project tsconfig.build.json"
   },
   "dependencies": {
-    "@dnd-kit/core": "^6.0.0",
-    "@dnd-kit/sortable": "^7.0.0",
-    "react-sticky-box": "^1.0.2"
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "react-sticky-box": "^2.0.5"
   },
   "devDependencies": {
-    "@ant-design/cssinjs": "^2.1.2",
-    "@ant-design/icons": "^6.1.0",
-    "@formily/core": "^2.2.0",
-    "@formily/grid": "^2.2.0",
-    "@formily/json-schema": "^2.2.0",
-    "@formily/react": "^2.2.0",
-    "@formily/reactive": "^2.2.0",
-    "@formily/reactive-react": "^2.2.0",
-    "@formily/shared": "^2.2.0",
-    "antd": "^6.0.0",
-    "clsx": "^2.1.0",
-    "dayjs": "^1.11.21",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "tsdown": "^0.22.2"
+    "@ant-design/cssinjs": "^2.2.0",
+    "@ant-design/icons": "^6.3.4",
+    "@formily/core": "^2.3.7",
+    "@formily/grid": "^2.3.7",
+    "@formily/json-schema": "^2.3.7",
+    "@formily/react": "^2.3.7",
+    "@formily/reactive": "^2.3.7",
+    "@formily/reactive-react": "^2.3.7",
+    "@formily/shared": "^2.3.7",
+    "antd": "^6.7.4",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsdown": "^0.23.11"
   },
   "peerDependencies": {
     "@ant-design/cssinjs": ">=2.0.0",
@@ -71,25 +64,7 @@
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
-  "engines": {
-    "npm": ">=3.0.0"
-  },
   "publishConfig": {
     "access": "public"
-  },
-  "gitHead": "0ac0b09c3db145da4f3b7dc37c1fa1b4d085ba40",
-  "inlinedDependencies": {
-    "@rc-component/cascader": "1.9.0",
-    "@rc-component/input-number": "1.6.2",
-    "@rc-component/mini-decimal": "1.1.0",
-    "@rc-component/motion": "1.1.6",
-    "@rc-component/picker": "1.9.0",
-    "@rc-component/resize-observer": "1.0.1",
-    "@rc-component/select": "1.3.6",
-    "@rc-component/tree": "1.1.0",
-    "@rc-component/tree-select": "1.4.0",
-    "@rc-component/trigger": "3.7.2",
-    "@rc-component/util": "1.6.2",
-    "@rc-component/virtual-list": "1.0.2"
   }
 }

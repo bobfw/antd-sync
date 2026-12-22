@@ -27,12 +27,12 @@ export type TokenWithCommonCls<T> = T & {
 
 export type GenerateStyle<
   ComponentToken extends object = TokenWithCommonCls<GlobalToken>,
-  ReturnType = CSSInterpolation
+  ReturnType = CSSInterpolation,
 > = (token: ComponentToken, options?: any) => ReturnType
 
 export const genCommonStyle = (
   token: any,
-  componentPrefixCls: string
+  componentPrefixCls: string,
 ): CSSObject => {
   const { fontFamily, fontSize } = token
 
@@ -58,19 +58,14 @@ export const genCommonStyle = (
     },
   }
 }
-export type UseComponentStyleResult = [
-  (node: React.ReactElement) => React.ReactElement,
-  string
-]
-
 export const genStyleHook = <ComponentName extends OverrideComponent>(
   component: ComponentName,
   styleFn: (
     token: TokenWithCommonCls<GlobalToken>,
-    info: StyleInfo
-  ) => CSSInterpolation
+    info: StyleInfo,
+  ) => CSSInterpolation,
 ) => {
-  return (prefixCls: string): UseComponentStyleResult => {
+  return (prefixCls: string): string => {
     const { theme, token, hashId } = AntdTheme.useToken()
     const { getPrefixCls, iconPrefixCls, csp } = useConfig()
     const rootPrefixCls = getPrefixCls()
@@ -99,9 +94,8 @@ export const genStyleHook = <ComponentName extends OverrideComponent>(
           iconPrefixCls,
         })
         return [genCommonStyle(token, prefixCls), styleInterpolation]
-      }
+      },
     )
-    const wrapSSR = (node: React.ReactElement): React.ReactElement => node
-    return [wrapSSR, hashId]
+    return hashId
   }
 }

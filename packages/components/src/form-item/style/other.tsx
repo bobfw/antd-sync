@@ -33,7 +33,7 @@ export const genOtherStyle: GenerateStyle = (token): CSSInterpolation => {
 
   const active = (
     color = colorPrimary,
-    outlineColor = controlOutline
+    outlineColor = controlOutline,
   ): CSSObject => ({
     borderColor: color,
     borderInlineEndWidth: lineWidth,

@@ -45,7 +45,7 @@ const hasSelectedKey = (tree: any[], selected: any[], primaryKey: string) => {
 const isAllSelected = (list: any[], selected: any[], primaryKey = '') => {
   const validList = list.filter((item) => !item?.disabled)
   const selectedList = validList.filter((item) =>
-    selected?.includes(item[primaryKey])
+    selected?.includes(item[primaryKey]),
   )
   return selectedList.length === validList.length
 }
@@ -60,7 +60,7 @@ const isAllSelected = (list: any[], selected: any[], primaryKey = '') => {
 const completedKeys = (
   flatDataSource: any[] = [],
   selected: any[],
-  primaryKey = ''
+  primaryKey = '',
 ) => {
   let allSelectedKeys = [...selected]
   flatDataSource.forEach((item) => {
@@ -69,7 +69,7 @@ const completedKeys = (
       allSelectedKeys = completedKeys(
         item.children,
         allSelectedKeys,
-        primaryKey
+        primaryKey,
       )
       if (isAllSelected(item.children, allSelectedKeys, primaryKey)) {
         // 如果该元素的子元素全部选中，且该元素未禁用，则也选中该项（即包含全选子元素的父元素）
@@ -79,7 +79,7 @@ const completedKeys = (
       } else {
         // 如果该元素的子元素未全部选中，则移除该项
         allSelectedKeys = allSelectedKeys.filter(
-          (key) => key !== item[primaryKey]
+          (key) => key !== item[primaryKey],
         )
       }
     }
@@ -97,7 +97,7 @@ const completedKeys = (
 const getSelectedPath = (
   tree: any[] = [],
   selected: string[],
-  primaryKey: string | number
+  primaryKey: string | number,
 ) => {
   const pathData: any[] = []
 
@@ -150,7 +150,7 @@ const getOutputData = (
   originalValueType = '',
   originalOptionAsValue = false,
   mode = '',
-  checkStrictly: boolean | undefined
+  checkStrictly: boolean | undefined,
 ) => {
   const valueType = checkStrictly !== false ? 'all' : originalValueType // valueType 在 Strictly 为 false 时生效
   const optionAsValue = valueType === 'path' ? false : originalOptionAsValue // optionAsValue 在 path 模式不生效
@@ -168,7 +168,7 @@ const getOutputData = (
     })
     outputValue = keys.filter((key: any) => !childrenKeys.includes(key))
     outputOptions = options.filter((options: { [x: string]: any }) =>
-      outputValue.includes(options[primaryKey])
+      outputValue.includes(options[primaryKey]),
     )
   } else if (valueType === 'child') {
     outputValue = [...keys]
@@ -178,7 +178,7 @@ const getOutputData = (
       if (hasSelectedKey(option.children, keys, primaryKey)) {
         outputValue = outputValue.filter((key) => key !== option[primaryKey])
         outputOptions = outputOptions.filter(
-          (options) => options[primaryKey] !== option[primaryKey]
+          (options) => options[primaryKey] !== option[primaryKey],
         )
       }
     })
@@ -222,7 +222,7 @@ const getUISelected = (
   originalOptionAsValue: boolean | undefined,
   mode: string | undefined,
   checkStrictly: boolean | undefined,
-  rowKey: string | ((record: any) => string) | undefined
+  rowKey: string | ((record: any) => string) | undefined,
 ): string[] => {
   const valueType = checkStrictly !== false ? 'all' : originalValueType // valueType 在 Strictly 为 false 时生效
   const optionAsValue = valueType === 'path' ? false : originalOptionAsValue // optionAsValue 在 path 模式不生效
@@ -231,14 +231,14 @@ const getUISelected = (
   keys =
     optionAsValue && valueType !== 'path'
       ? keys.map((record: any) =>
-          isFn(rowKey) ? rowKey(record) : record?.[primaryKey || '']
+          isFn(rowKey) ? rowKey(record) : record?.[primaryKey || ''],
         )
       : keys
 
   let newKeys: any[] = []
   if (valueType === 'parent') {
     const options = flatDataSource?.filter((item: { [x: string]: any }) =>
-      keys.includes(item[primaryKey || ''])
+      keys.includes(item[primaryKey || '']),
     )
     let childrenKeys: any[] = []
     options?.forEach((option: { children: any[] }) => {
@@ -275,14 +275,14 @@ const getCompatibleAllSelected = (
   dataSource: any[] | undefined,
   usableKeys: string | any[],
   checkStrictly: boolean | undefined,
-  primaryKey: string
+  primaryKey: string,
 ) => {
   if (!usableKeys.length) {
     return false
   }
   // 当前模式下已选中的项
   const currentSelected = selected.filter((item: any) =>
-    usableKeys.includes(item)
+    usableKeys.includes(item),
   )
   // 获取有效选中（父子模式或非父子模式）
   const validSelected =

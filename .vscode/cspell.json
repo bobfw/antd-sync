@@ -22,6 +22,8 @@
     "builtins",
     "cascader",
     "Cascader",
-    "middlewares"
+    "middlewares",
+    "cssinjs",
+    "Rspack"
   ]
 }

@@ -7,7 +7,7 @@ const InternalCheckbox = connect(
   mapProps({
     value: 'checked',
     onInput: 'onChange',
-  })
+  }),
 )
 
 const Group = connect(
@@ -17,7 +17,7 @@ const Group = connect(
   }),
   mapReadPretty(PreviewText.Select, {
     mode: 'tags',
-  })
+  }),
 )
 
 export const Checkbox = Object.assign(InternalCheckbox, {

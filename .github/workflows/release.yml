@@ -2,35 +2,29 @@ name: Release
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    # scripts/version.sh commits "chore(release): ..." to trigger this
     if: contains(github.event.head_commit.message, 'chore(release)')
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          ref: master
-          fetch-depth: 0
-      - uses: actions/setup-node@v1
-        with:
-          node-version: 14
+          node-version: 22
+          cache: pnpm
           registry-url: https://registry.npmjs.org/
-      - run: |
-          yarn -v
-          yarn --ignore-engines
-          yarn build
-          yarn test:prod
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test:prod
+      - run: pnpm release
         env:
-          NODE_OPTIONS: --max_old_space_size=4096
-          REGISTRY: https://registry.npmjs.org
-      - uses: janrywang/github-tag-release@main
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: yarn run release
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
+      - run: gh release create "v$(node -p "require('./packages/components/package.json').version")" --generate-notes
         env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_AUTH_TOKEN}}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ACCESS_KEY_ID: ${{ secrets.ACCESS_KEY_ID }}
-          ACCESS_KEY_SECRET: ${{ secrets.ACCESS_KEY_SECRET }}
+          GH_TOKEN: ${{ github.token }}

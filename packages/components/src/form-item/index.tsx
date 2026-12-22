@@ -8,8 +8,8 @@ import { connect, mapProps, ReactFC } from '@formily/react'
 import { Popover, Tooltip } from 'antd'
 import clsx from 'clsx'
 import React, { useState } from 'react'
-import { FormLayoutShallowContext } from '../form-layout'
 import { pickDataProps, usePrefixCls } from '../__builtins__'
+import { FormLayoutShallowContext } from '../form-layout'
 import { useFormItemLayout, useOverflow } from './hooks'
 import useStyle from './style'
 import { IFormItemProps } from './types'
@@ -70,7 +70,7 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({
   const labelStyle = { ...formLayout.labelStyle }
   const wrapperStyle = { ...formLayout.wrapperStyle }
   const prefixCls = usePrefixCls('formily-item', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
   // 固定宽度
   let enableCol = false
   if (labelWidth || wrapperWidth) {
@@ -182,7 +182,7 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({
     )
   }
 
-  return wrapSSR(
+  return (
     <div
       {...pickDataProps(props)}
       style={{
@@ -210,7 +210,7 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({
           [`${prefixCls}-bordered-none`]:
             bordered === false || !!inset || !!feedbackIcon,
         },
-        hashId
+        hashId,
       )}
       onFocus={() => {
         if (feedbackIcon || inset) {
@@ -325,11 +325,11 @@ export const FormItem: ComposeFormItem = Object.assign(
         asterisk: takeAsterisk(),
         extra: props.extra || field.description,
       }
-    })
+    }),
   ),
   {
     BaseItem,
-  }
+  },
 )
 
 export default FormItem

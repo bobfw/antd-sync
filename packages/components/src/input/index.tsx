@@ -21,7 +21,7 @@ const InternalInput: ReactFC<InputProps> = connect(
       ),
     }
   }),
-  mapReadPretty(PreviewText.Input)
+  mapReadPretty(PreviewText.Input),
 )
 const TextArea = connect(AntdInput.TextArea, mapReadPretty(PreviewText.Input))
 

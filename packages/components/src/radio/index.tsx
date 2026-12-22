@@ -7,7 +7,7 @@ export const InternalRadio = connect(
   mapProps({
     value: 'checked',
     onInput: 'onChange',
-  })
+  }),
 )
 
 const Group = connect(
@@ -15,7 +15,7 @@ const Group = connect(
   mapProps({
     dataSource: 'options',
   }),
-  mapReadPretty(PreviewText.Select)
+  mapReadPretty(PreviewText.Select),
 )
 
 export const Radio = Object.assign(InternalRadio, {

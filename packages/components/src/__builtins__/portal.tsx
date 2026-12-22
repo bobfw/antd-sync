@@ -36,7 +36,7 @@ export const createPortalProvider = (id: string | symbol) => {
 
 export function createPortalRoot<T extends React.ReactNode>(
   host: HTMLElement,
-  id: string
+  id: string,
 ) {
   function render(renderer?: () => T) {
     if (PortalMap.has(id)) {
@@ -51,10 +51,8 @@ export function createPortalRoot<T extends React.ReactNode>(
       PortalMap.set(id, null)
     }
     if (host) {
-      const unmountResult = reactUnmount(host)
-      if (unmountResult && host.parentNode) {
-        host.parentNode?.removeChild(host)
-      }
+      reactUnmount(host)
+      host.parentNode?.removeChild(host)
     }
   }
 

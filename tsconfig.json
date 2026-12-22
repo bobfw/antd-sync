@@ -1,25 +1,16 @@
 {
   "compilerOptions": {
-    "esModuleInterop": true,
-    "moduleResolution": "node",
-    "jsx": "react",
-    "module": "commonjs",
-    "target": "es5",
-    "allowJs": false,
-    "noUnusedLocals": false,
-    "preserveConstEnums": true,
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "target": "es2022",
     "skipLibCheck": true,
-    "sourceMap": true,
-    "inlineSources": true,
-    "declaration": true,
-    "experimentalDecorators": true,
-    "downlevelIteration": true,
     "strictNullChecks": true,
-    "baseUrl": ".",
     "paths": {
-      "formily-antd-sync": ["packages/components/src"],
-      "@@/*": [".dumi/tmp/*"]
+      "formily-antd-sync": ["./packages/components/src"],
+      "@@/*": ["./.dumi/tmp/*"]
     },
-    "lib": ["ESNext", "DOM"]
+    "lib": ["ESNext", "DOM"],
+    "strict": false
   }
 }

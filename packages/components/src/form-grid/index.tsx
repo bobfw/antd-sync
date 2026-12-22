@@ -3,8 +3,8 @@ import { observer } from '@formily/react'
 import { markRaw } from '@formily/reactive'
 import clsx from 'clsx'
 import React, { useContext, useLayoutEffect, useMemo, useRef } from 'react'
-import { useFormLayout } from '../form-layout'
 import { pickDataProps, usePrefixCls } from '../__builtins__'
+import { useFormLayout } from '../form-layout'
 
 import useStyle from './style'
 
@@ -44,12 +44,12 @@ const InternalFormGrid = observer(
     }
     const grid = useMemo(
       () => markRaw(options?.grid ? options.grid : new Grid(options)),
-      [Grid.id(options)]
+      [Grid.id(options)],
     )
     const ref = useRef<HTMLDivElement>(null)
     const prefixCls = usePrefixCls('formily-grid', props)
 
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const hashId = useStyle(prefixCls)
     const dataProps = pickDataProps(props)
     useLayoutEffect(() => {
       if (ref.current) {
@@ -58,26 +58,24 @@ const InternalFormGrid = observer(
     }, [grid])
     return (
       <FormGridContext.Provider value={grid}>
-        {wrapSSR(
-          <div
-            {...dataProps}
-            className={clsx(`${prefixCls}-layout`, hashId, className)}
-            style={{
-              ...style,
-              gridTemplateColumns: grid.templateColumns,
-              gap: grid.gap,
-            }}
-            ref={ref}
-          >
-            {children}
-          </div>
-        )}
+        <div
+          {...dataProps}
+          className={clsx(`${prefixCls}-layout`, hashId, className)}
+          style={{
+            ...style,
+            gridTemplateColumns: grid.templateColumns,
+            gap: grid.gap,
+          }}
+          ref={ref}
+        >
+          {children}
+        </div>
       </FormGridContext.Provider>
     )
   },
   {
     forwardRef: true,
-  }
+  },
 )
 
 export const GridColumn: React.FC<React.PropsWithChildren<IGridColumnProps>> =

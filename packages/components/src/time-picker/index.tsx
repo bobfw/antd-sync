@@ -34,13 +34,13 @@ const mapTimeFormat = function () {
 const InternalTimePicker = connect(
   AntdTimePicker,
   mapProps(mapTimeFormat()),
-  mapReadPretty(PreviewText.TimePicker)
+  mapReadPretty(PreviewText.TimePicker),
 ) as unknown as ComposedTimePicker
 
 const RangePicker = connect(
   AntdTimePicker.RangePicker,
   mapProps(mapTimeFormat()),
-  mapReadPretty(PreviewText.TimeRangePicker)
+  mapReadPretty(PreviewText.TimeRangePicker),
 )
 
 export const TimePicker = Object.assign(InternalTimePicker, { RangePicker })

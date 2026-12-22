@@ -73,7 +73,7 @@ const createFormStep = (defaultCurrent = 0): IFormStep => {
       form: observable.ref,
       field: observable.ref,
       steps: observable.shallow,
-    }
+    },
   )
 
   const setDisplay = action.bound?.((target: number) => {
@@ -158,7 +158,7 @@ export const FormStep = connect(
         })}
       </div>
     )
-  })
+  }),
 ) as unknown as ComposedFormStep
 
 const StepPane: React.FC<React.PropsWithChildren<StepItem>> = ({

@@ -29,13 +29,13 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { ArrayBase, ArrayBaseMixins } from '../array-base'
 import {
   ISortableContainerProps,
   SortableContainer,
   SortableElement,
   usePrefixCls,
 } from '../__builtins__'
+import { ArrayBase, ArrayBaseMixins } from '../array-base'
 import useStyle from './style'
 
 interface ObservableColumnSource {
@@ -53,7 +53,7 @@ interface IArrayTablePaginationProps extends PaginationProps {
     pagination: React.ReactNode,
     options: {
       startIndex: number
-    }
+    },
   ) => React.ReactElement
 }
 
@@ -149,7 +149,7 @@ const indexKey = '__DO_NOT_USE_THIS_PROPERTY_index__'
 const useArrayTableColumns = (
   dataSource: any[],
   field: ArrayField,
-  sources: ObservableColumnSource[]
+  sources: ObservableColumnSource[],
 ): ColumnsType<any> => {
   return sources.reduce<ColumnsType<any>>(
     (buf, { name, columnProps, schema, display }, key) => {
@@ -176,7 +176,7 @@ const useArrayTableColumns = (
         },
       })
     },
-    []
+    [],
   )
 }
 
@@ -198,13 +198,13 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
   (props) => {
     const field = useField<ArrayField>()
     const prefixCls = usePrefixCls('formily-array-table')
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const hashId = useStyle(prefixCls)
     const errors = field.errors
     const parseIndex = (address?: string) => {
       return Number(
         address
           ?.slice(address.indexOf(field.address.toString()))
-          .match(/(\d+)/)?.[1]
+          .match(/(\d+)/)?.[1],
       )
     }
     const options = props.options?.map(({ label, value }) => {
@@ -225,7 +225,7 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
 
     const width = String(options?.length).length * 15
 
-    return wrapSSR(
+    return (
       <Select
         value={props.value}
         onChange={props.onChange}
@@ -247,7 +247,7 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
         update()
       }, 100) as unknown as number
     },
-  }
+  },
 )
 
 const PaginationContext = createContext<PaginationAction>({})
@@ -258,9 +258,9 @@ const usePagination = () => {
 const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = (props) => {
   const [current, setCurrent] = useState(1)
   const prefixCls = usePrefixCls('formily-array-table')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
   const [pageSize, setPageSize] = useState(props.pageSize || 10)
-  const size = props.size || 'default'
+  const size = props.size
   const dataSource = props.dataSource || []
   const showPagination = props.showPagination
   const startIndex = (current - 1) * pageSize
@@ -318,7 +318,7 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = (props) => {
     )
   }
 
-  return wrapSSR(
+  return (
     <Fragment>
       <PaginationContext.Provider
         value={{ totalPage, pageSize, startIndex, changePage: handleChange }}
@@ -330,7 +330,7 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = (props) => {
           renderPagination(),
           {
             startIndex,
-          }
+          },
         )}
       </PaginationContext.Provider>
     </Fragment>
@@ -397,7 +397,7 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer(
     const ref = useRef<HTMLDivElement>(null)
     const field = useField<ArrayField>()
     const prefixCls = usePrefixCls('formily-array-table')
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const hashId = useStyle(prefixCls)
     const dataSource = Array.isArray(field.value) ? field.value.slice() : []
     dataSource.forEach((item, index) => {
       item[indexKey] = index
@@ -411,13 +411,13 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer(
       return record[indexKey]
     }
 
-    return wrapSSR(
+    return (
       <ArrayTablePagination
         {...pagination}
         dataSource={dataSource}
         showPagination={showPagination}
       >
-        {(dataSource, pager, { startIndex }) => {
+        {(dataSource, pager) => {
           return (
             <div ref={ref} className={clsx(prefixCls, hashId)}>
               <ArrayBase>
@@ -455,7 +455,7 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer(
         }}
       </ArrayTablePagination>
     )
-  }
+  },
 )
 
 const Column: ReactFC<ColumnProps<any>> = () => {

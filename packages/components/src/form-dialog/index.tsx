@@ -51,7 +51,9 @@ export interface IFormDialog {
 
 export interface IModalProps extends ModalProps {
   onOk?: (event: React.MouseEvent<HTMLElement>) => void | boolean
-  onCancel?: (event: React.MouseEvent<HTMLElement>) => void | boolean
+  onCancel?: (
+    event: Parameters<NonNullable<ModalProps['onCancel']>>[0],
+  ) => void | boolean
   loadingText?: React.ReactNode
 }
 
@@ -67,20 +69,20 @@ interface IEnv {
 export function FormDialog(
   title: IModalProps,
   id: string,
-  renderer: FormDialogRenderer
+  renderer: FormDialogRenderer,
 ): IFormDialog
 export function FormDialog(
   title: IModalProps,
-  renderer: FormDialogRenderer
+  renderer: FormDialogRenderer,
 ): IFormDialog
 export function FormDialog(
   title: ModalTitle,
   id: string,
-  renderer: FormDialogRenderer
+  renderer: FormDialogRenderer,
 ): IFormDialog
 export function FormDialog(
   title: ModalTitle,
-  renderer: FormDialogRenderer
+  renderer: FormDialogRenderer,
 ): IFormDialog
 
 export function FormDialog(title: any, id: any, renderer?: any): IFormDialog {
@@ -111,7 +113,7 @@ export function FormDialog(title: any, id: any, renderer?: any): IFormDialog {
   const renderDialog = (
     open = true,
     resolve?: () => any,
-    reject?: () => any
+    reject?: () => any,
   ) => {
     const { form } = env
     if (!form) return null
@@ -167,7 +169,7 @@ export function FormDialog(title: any, id: any, renderer?: any): IFormDialog {
       env.promise = new Promise(async (resolve, reject) => {
         try {
           props = await loading(modal.loadingText, () =>
-            applyMiddleware(props, env.openMiddlewares)
+            applyMiddleware(props, env.openMiddlewares),
           )
           env.form = env.form || createForm(props)
         } catch (e) {
@@ -187,11 +189,11 @@ export function FormDialog(title: any, id: any, renderer?: any): IFormDialog {
             },
             async () => {
               await loading(modal.loadingText, () =>
-                applyMiddleware(env.form, env.cancelMiddlewares)
+                applyMiddleware(env.form, env.cancelMiddlewares),
               )
               formDialog.close()
-            }
-          )
+            },
+          ),
         )
       })
       return env.promise
@@ -207,14 +209,14 @@ export function FormDialog(title: any, id: any, renderer?: any): IFormDialog {
 const DialogFooter: ReactFC = (props) => {
   const ref = useRef<HTMLDivElement>(null)
   const [footer, setFooter] = useState<HTMLDivElement>()
-  const footerRef = useRef<HTMLDivElement>()
+  const footerRef = useRef<HTMLDivElement | undefined>(undefined)
   const prefixCls = usePrefixCls('modal')
   useLayoutEffect(() => {
     const content = ref.current?.closest(`.${prefixCls}-content`)
     if (content) {
       if (!footerRef.current) {
         footerRef.current = content.querySelector(
-          `.${prefixCls}-footer`
+          `.${prefixCls}-footer`,
         ) as HTMLDivElement
         if (!footerRef.current) {
           footerRef.current = document.createElement('div')

@@ -72,7 +72,7 @@ const useAsyncDataSource = (service) => (field) => {
     action.bound((data) => {
       field.dataSource = data
       field.loading = false
-    })
+    }),
   )
 }
 

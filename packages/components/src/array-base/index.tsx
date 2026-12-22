@@ -133,8 +133,8 @@ const Item: ReactFC<IArrayBaseItemProps> = ({ children, ...props }) => {
 
 const InternalSortHandle = SortableHandle((props) => {
   const prefixCls = usePrefixCls('formily-array-base')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
+  const hashId = useStyle(prefixCls)
+  return (
     <MenuOutlined
       {...props}
       className={clsx(`${prefixCls}-sort-handle`, hashId, props.className)}
@@ -153,8 +153,8 @@ const SortHandle: ReactFC<CommonProps> = (props) => {
 const Index: React.FC<React.HTMLAttributes<HTMLSpanElement>> = (props) => {
   const index = useIndex()
   const prefixCls = usePrefixCls('formily-array-base')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
+  const hashId = useStyle(prefixCls)
+  return (
     <span {...props} className={clsx(`${prefixCls}-index`, hashId)}>
       #{(index || 0) + 1}.
     </span>
@@ -165,14 +165,14 @@ const Addition: ReactFC<IArrayBaseAdditionProps> = (props) => {
   const self = useField()
   const array = useArray()
   const prefixCls = usePrefixCls('formily-array-base')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
   if (!array) return null
   if (
     array.field?.pattern !== 'editable' &&
     array.field?.pattern !== 'disabled'
   )
     return null
-  return wrapSSR(
+  return (
     <Button
       type="dashed"
       block
@@ -204,10 +204,10 @@ const Copy = forwardRef<HTMLButtonElement, CommonProps>((props, ref) => {
   const array = useArray()
   const index = useIndex(props.index) || 0
   const prefixCls = usePrefixCls('formily-array-base')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
   if (!array) return null
   if (array.field?.pattern !== 'editable') return null
-  return wrapSSR(
+  return (
     <Button
       type="text"
       ghost
@@ -223,7 +223,7 @@ const Copy = forwardRef<HTMLButtonElement, CommonProps>((props, ref) => {
         `${prefixCls}-copy`,
         hashId,
         self?.disabled ? `${prefixCls}-copy-disabled` : '',
-        props.className
+        props.className,
       )}
       ref={ref}
       onClick={(e) => {
@@ -251,11 +251,11 @@ const Remove = forwardRef<ButtonRef, CommonProps>((props, ref) => {
   const self = useField()
   const array = useArray()
   const prefixCls = usePrefixCls('formily-array-base')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
 
   if (!array) return null
   if (array.field?.pattern !== 'editable') return null
-  return wrapSSR(
+  return (
     <Button
       type="text"
       {...props}
@@ -270,7 +270,7 @@ const Remove = forwardRef<ButtonRef, CommonProps>((props, ref) => {
         `${prefixCls}-remove`,
         hashId,
         self?.disabled ? `${prefixCls}-remove-disabled` : '',
-        props.className
+        props.className,
       )}
       ref={ref}
       onClick={(e) => {
@@ -311,7 +311,7 @@ const MoveDown = forwardRef<ButtonRef, CommonProps>((props, ref) => {
       className={clsx(
         `${prefixCls}-move-down`,
         self?.disabled ? `${prefixCls}-move-down-disabled` : '',
-        props.className
+        props.className,
       )}
       ref={ref}
       onClick={(e) => {
@@ -352,7 +352,7 @@ const MoveUp = forwardRef<ButtonRef, CommonProps>((props, ref) => {
       className={clsx(
         `${prefixCls}-move-up`,
         self?.disabled ? `${prefixCls}-move-up-disabled` : '',
-        props.className
+        props.className,
       )}
       ref={ref}
       onClick={(e) => {

@@ -9,19 +9,19 @@ import {
 } from '@formily/react'
 import clsx from 'clsx'
 import React from 'react'
-import { ArrayBase } from '../array-base'
 import {
   SortableContainer,
   SortableElement,
   usePrefixCls,
 } from '../__builtins__'
+import { ArrayBase } from '../array-base'
 import useStyle from './style'
 
 const SortableItem = SortableElement((props) => {
   const prefixCls = usePrefixCls('formily-array-items')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
 
-  return wrapSSR(
+  return (
     <div
       {...props}
       className={clsx(`${prefixCls}-item`, hashId, props.className)}
@@ -33,8 +33,8 @@ const SortableItem = SortableElement((props) => {
 
 const SortableList = SortableContainer((props) => {
   const prefixCls = usePrefixCls('formily-array-items')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
+  const hashId = useStyle(prefixCls)
+  return (
     <div
       {...props}
       className={clsx(`${prefixCls}-list`, hashId, props.className)}
@@ -62,12 +62,12 @@ const InternalArrayItems: ReactFC<React.HTMLAttributes<HTMLDivElement>> =
   observer((props) => {
     const field = useField<ArrayField>()
     const prefixCls = usePrefixCls('formily-array-items')
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const hashId = useStyle(prefixCls)
     const schema = useFieldSchema()
     const addition = useAddition()
     const dataSource = Array.isArray(field.value) ? field.value : []
     if (!schema) throw new Error('can not found schema object')
-    return wrapSSR(
+    return (
       <ArrayBase>
         <div
           {...props}
@@ -119,15 +119,15 @@ const Item: ReactFC<
   }
 > = (props) => {
   const prefixCls = usePrefixCls('formily-array-items')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
+  const hashId = useStyle(prefixCls)
+  return (
     <div
       {...props}
       onChange={() => {}}
       className={clsx(
         `${prefixCls}-${props.type || 'card'}`,
         hashId,
-        props.className
+        props.className,
       )}
     >
       {props.children}

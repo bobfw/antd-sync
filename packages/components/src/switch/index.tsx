@@ -12,8 +12,8 @@ export const Switch = connect(
       return {
         ...props,
       }
-    }
-  )
+    },
+  ),
 )
 
 export default Switch

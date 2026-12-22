@@ -13,7 +13,7 @@ export default defineConfig({
         },
         {
           title: 'GITHUB',
-          path: 'https://github.com/formilyjs/antd',
+          path: 'https://github.com/bobfw/antd-sync',
         },
       ],
       'en-US': [
@@ -23,7 +23,7 @@ export default defineConfig({
         },
         {
           title: 'GITHUB',
-          path: 'https://github.com/alibaba/formily',
+          path: 'https://github.com/bobfw/antd-sync',
         },
       ],
     },

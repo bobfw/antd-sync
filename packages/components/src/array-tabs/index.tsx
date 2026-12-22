@@ -17,7 +17,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer((props) => {
   const field = useField<ArrayField>()
   const tab = `${field.title || 'Untitled'} ${props.index + 1}`
   const errors = field.errors.filter((error) =>
-    error.address?.includes(`${field.address}.${props.index}`)
+    error.address?.includes(`${field.address}.${props.index}`),
   )
   if (errors.length) {
     return (
@@ -80,7 +80,7 @@ export const ArrayTabs: React.FC<React.PropsWithChildren<TabsProps>> = observer(
         })}
       ></Tabs>
     )
-  }
+  },
 )
 
 export default ArrayTabs

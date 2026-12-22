@@ -57,7 +57,7 @@ const useAsyncDataSource = (
   service: (param: {
     keyword: string
     field: Field
-  }) => Promise<FieldDataSource>
+  }) => Promise<FieldDataSource>,
 ) => {
   const keyword = observable.ref('')
 
@@ -75,7 +75,7 @@ const useAsyncDataSource = (
       action.bound?.((data) => {
         field.dataSource = data
         field.loading = false
-      })
+      }),
     )
   })
 }

@@ -18,8 +18,8 @@ import {
 } from 'antd'
 import clsx from 'clsx'
 import React, { Fragment, useEffect, useState } from 'react'
-import ArrayBase from '../array-base'
 import { usePrefixCls } from '../__builtins__'
+import ArrayBase from '../array-base'
 import useStyle from './style'
 
 export interface IArrayCollapseProps extends CollapseProps {
@@ -59,7 +59,7 @@ const range = (count: number) => Array.from({ length: count }).map((_, i) => i)
 
 const takeDefaultActiveKeys = (
   dataSourceLength: number,
-  defaultOpenPanelCount: number
+  defaultOpenPanelCount: number,
 ) => {
   if (dataSourceLength < defaultOpenPanelCount) return range(dataSourceLength)
   return range(defaultOpenPanelCount)
@@ -79,19 +79,22 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(
     const field = useField<ArrayField>()
     const dataSource = Array.isArray(field.value) ? field.value : []
     const [activeKeys, setActiveKeys] = useState<number[]>(
-      takeDefaultActiveKeys(dataSource.length, props.defaultOpenPanelCount ?? 5)
+      takeDefaultActiveKeys(
+        dataSource.length,
+        props.defaultOpenPanelCount ?? 5,
+      ),
     )
     const schema = useFieldSchema()
     const prefixCls = usePrefixCls('formily-array-collapse', props)
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const hashId = useStyle(prefixCls)
 
     useEffect(() => {
       if (!field.modified && dataSource.length) {
         setActiveKeys(
           takeDefaultActiveKeys(
             dataSource.length,
-            props.defaultOpenPanelCount ?? 5
-          )
+            props.defaultOpenPanelCount ?? 5,
+          ),
         )
       }
     }, [dataSource.length, field])
@@ -215,7 +218,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(
         </Collapse>
       )
     }
-    return wrapSSR(
+    return (
       <ArrayBase
         onAdd={(index) => {
           setActiveKeys(insertActiveKeys(activeKeys, index))
@@ -226,7 +229,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(
         {renderAddition()}
       </ArrayBase>
     )
-  }
+  },
 )
 
 const CollapsePanel: React.FC<React.PropsWithChildren<CollapsePanelProps>> = ({
@@ -241,7 +244,7 @@ export const ArrayCollapse = Object.assign(
   ArrayBase.mixin(InternalArrayCollapse),
   {
     CollapsePanel,
-  }
+  },
 )
 ArrayCollapse.displayName = 'ArrayCollapse'
 

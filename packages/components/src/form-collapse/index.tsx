@@ -76,7 +76,7 @@ const createFormCollapse = (defaultActiveKeys?: ActiveKeys) => {
     removeActiveKey(key: ActiveKey) {
       if (Array.isArray(formCollapse.activeKeys)) {
         formCollapse.activeKeys = formCollapse.activeKeys.filter(
-          (item) => item != key
+          (item) => item != key,
         )
       } else {
         formCollapse.activeKeys = ''
@@ -147,7 +147,7 @@ const InternalFormCollapse: ReactFC<IFormCollapseProps> = observer(
         ))}
       </Collapse>
     )
-  }
+  },
 )
 
 const CollapsePanel: React.FC<React.PropsWithChildren<CollapsePanelProps>> = ({

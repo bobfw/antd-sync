@@ -129,7 +129,7 @@ const useColumns = (sources: ObservableColumnSource[]): ColumnsType<any> => {
         dataIndex: name,
       })
     },
-    []
+    [],
   )
 }
 
@@ -164,7 +164,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
     ...otherTableProps
   } = props
   const prefixCls = usePrefixCls('formily-select-table', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
   const [searchValue, setSearchValue] = useState<string>()
   const field = useField() as any
   const loading = isBool(props.loading) ? props.loading : field.loading
@@ -174,7 +174,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
   const { searchSize, tableSize } = useSize(
     field.decoratorProps?.size,
     searchProps?.size,
-    props?.size
+    props?.size,
   )
   const primaryKey = isFn(rowKey) ? '__formily_key__' : rowKey
   const sources = useSources()
@@ -191,7 +191,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
     dataSource,
     searchValue,
     filterOption,
-    rowSelection?.checkStrictly
+    rowSelection?.checkStrictly,
   )
 
   // Order dataSource By filterSort
@@ -230,14 +230,14 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
     optionAsValue,
     mode,
     rowSelection?.checkStrictly,
-    rowKey
+    rowKey,
   )
 
   // readPretty Value
   const readPrettyDataSource = useFilterOptions(
     orderedFilteredDataSource,
     selected,
-    (value, item) => primaryKey && value.includes(item[primaryKey])
+    (value, item) => primaryKey && value.includes(item[primaryKey]),
   )
 
   const onInnerSearch = (searchText?: string) => {
@@ -252,7 +252,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
     }
     // 筛选后onChange默认的records数据不完整，此处需使用完整数据过滤
     const wholeRecords = getWholeDataSource().filter(
-      (item) => primaryKey && selectedRowKeys.includes(item?.[primaryKey])
+      (item) => primaryKey && selectedRowKeys.includes(item?.[primaryKey]),
     )
     const { outputValue, outputOptions } = getOutputData(
       selectedRowKeys,
@@ -262,7 +262,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
       valueType,
       optionAsValue,
       mode,
-      rowSelection?.checkStrictly
+      rowSelection?.checkStrictly,
     )
 
     onChange?.(outputValue, outputOptions)
@@ -301,7 +301,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
       flatDataSource,
       flatFilteredDataSource,
       primaryKey,
-      rowSelection?.checkStrictly
+      rowSelection?.checkStrictly,
     )
     onInnerChange(selectedRowKeys)
   }
@@ -316,7 +316,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
     disabled,
     readOnly,
     rowSelection?.checkStrictly,
-    onInnerChange
+    onInnerChange,
   )
 
   // Antd rowSelection type
@@ -324,7 +324,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
     mode || ''
   ]
 
-  return wrapSSR(
+  return (
     <div className={clsx(prefixCls, hashId)}>
       {showSearch ? (
         <Search
@@ -360,15 +360,17 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer((props) => {
                   : {
                       renderCell: (checked, record, index, originNode) => {
                         return React.cloneElement(
-                          originNode as React.ReactElement,
+                          originNode as React.ReactElement<{
+                            indeterminate?: boolean
+                          }>,
                           {
                             indeterminate: getIndeterminate(
                               record,
                               flatDataSource,
                               selected,
-                              primaryKey
+                              primaryKey,
                             ),
-                          }
+                          },
                         )
                       },
                     }),

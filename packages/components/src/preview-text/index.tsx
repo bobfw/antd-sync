@@ -31,8 +31,8 @@ export const usePlaceholder = (value?: any) => {
 const Input: React.FC<React.PropsWithChildren<InputProps>> = observer(
   (props) => {
     const prefixCls = usePrefixCls('form-text', props)
-    const [wrapSSR, hashId] = useStyle(prefixCls)
-    return wrapSSR(
+    const hashId = useStyle(prefixCls)
+    return (
       <Space
         className={clsx(prefixCls, hashId, props.className)}
         style={props.style}
@@ -44,14 +44,14 @@ const Input: React.FC<React.PropsWithChildren<InputProps>> = observer(
         {props.addonAfter}
       </Space>
     )
-  }
+  },
 )
 
 const NumberPicker: React.FC<React.PropsWithChildren<InputNumberProps>> =
   observer((props) => {
     const prefixCls = usePrefixCls('form-text', props)
-    const [wrapSSR, hashId] = useStyle(prefixCls)
-    return wrapSSR(
+    const hashId = useStyle(prefixCls)
+    return (
       <Space
         className={clsx(prefixCls, hashId, props.className)}
         style={props.style}
@@ -64,7 +64,7 @@ const NumberPicker: React.FC<React.PropsWithChildren<InputNumberProps>> =
                 userTyping: false,
                 input: '',
               })
-            : props.value
+            : props.value,
         )}
         {props['suffix']}
         {props.addonAfter}
@@ -76,13 +76,13 @@ const Select: React.FC<React.PropsWithChildren<SelectProps<any>>> = observer(
   (props) => {
     const field = useField<Field>()
     const prefixCls = usePrefixCls('form-text', props)
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const hashId = useStyle(prefixCls)
 
     const dataSource: any[] = field?.dataSource?.length
       ? field.dataSource
       : props?.options?.length
-      ? props.options
-      : []
+        ? props.options
+        : []
     const placeholder = usePlaceholder()
     const getSelected = () => {
       const value = props.value
@@ -123,7 +123,7 @@ const Select: React.FC<React.PropsWithChildren<SelectProps<any>>> = observer(
         return <Tag key={key}>{getLabel(item)}</Tag>
       })
     }
-    return wrapSSR(
+    return (
       <div
         className={clsx(prefixCls, hashId, props.className)}
         style={props.style}
@@ -131,7 +131,7 @@ const Select: React.FC<React.PropsWithChildren<SelectProps<any>>> = observer(
         {getLabels()}
       </div>
     )
-  }
+  },
 )
 
 const TreeSelect: React.FC<React.PropsWithChildren<TreeSelectProps<any>>> =
@@ -139,12 +139,12 @@ const TreeSelect: React.FC<React.PropsWithChildren<TreeSelectProps<any>>> =
     const field = useField<Field>()
     const placeholder = usePlaceholder()
     const prefixCls = usePrefixCls('form-text', props)
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const hashId = useStyle(prefixCls)
     const dataSource = field?.dataSource?.length
       ? field.dataSource
       : props?.treeData?.length
-      ? props.treeData
-      : []
+        ? props.treeData
+        : []
     const getSelected = () => {
       const value = props.value
       if (props.multiple) {
@@ -167,7 +167,7 @@ const TreeSelect: React.FC<React.PropsWithChildren<TreeSelectProps<any>>> =
     const findLabel = (
       value: any,
       dataSource: any[],
-      treeNodeLabelProp?: string
+      treeNodeLabelProp?: string,
     ) => {
       const valueKey = props.fieldNames?.value || 'value'
       for (let i = 0; i < dataSource?.length; i++) {
@@ -194,7 +194,7 @@ const TreeSelect: React.FC<React.PropsWithChildren<TreeSelectProps<any>>> =
         )
       })
     }
-    return wrapSSR(
+    return (
       <div
         className={clsx(prefixCls, hashId, props.className)}
         style={props.style}
@@ -209,21 +209,21 @@ const Cascader: React.FC<React.PropsWithChildren<CascaderProps<any>>> =
     const field = useField<Field>()
     const placeholder = usePlaceholder()
     const prefixCls = usePrefixCls('form-text', props)
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const hashId = useStyle(prefixCls)
     const dataSource: any[] = field?.dataSource?.length
       ? field.dataSource
       : props?.options?.length
-      ? props.options
-      : []
+        ? props.options
+        : []
     const findSelectedItem = (
       items: DefaultOptionType[],
-      val: string | number
+      val: string | number,
     ) => {
       return items.find((item) => item.value == val)
     }
     const findSelectedItems = (
       sources: DefaultOptionType[],
-      selectedValues: Array<string[] | number[]>
+      selectedValues: Array<string[] | number[]>,
     ): Array<any[]> => {
       return selectedValues.map((value) => {
         const result: Array<DefaultOptionType> = []
@@ -254,7 +254,7 @@ const Cascader: React.FC<React.PropsWithChildren<CascaderProps<any>>> =
         .join(' ')
       return labels || placeholder
     }
-    return wrapSSR(
+    return (
       <div
         className={clsx(prefixCls, hashId, props.className)}
         style={props.style}
@@ -265,7 +265,7 @@ const Cascader: React.FC<React.PropsWithChildren<CascaderProps<any>>> =
   })
 
 const DatePicker: React.FC<React.PropsWithChildren<DatePickerProps>> = (
-  props
+  props,
 ) => {
   const placeholder = usePlaceholder()
   const prefixCls = usePrefixCls('form-text', props)
@@ -322,8 +322,7 @@ const TimeRangePicker: React.FC<
   )
 }
 
-export interface IPreviewTextProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface IPreviewTextProps extends React.HTMLAttributes<HTMLDivElement> {
   prefixCls?: string
   value?: any
 }
@@ -337,7 +336,7 @@ const InternalPreviewText: ReactFC<IPreviewTextProps> = observer(
         {usePlaceholder(props.value)}
       </div>
     )
-  }
+  },
 )
 
 export const PreviewText = Object.assign(InternalPreviewText, {

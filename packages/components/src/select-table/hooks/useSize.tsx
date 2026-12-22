@@ -1,7 +1,11 @@
 import { SizeType } from 'antd/es/config-provider/SizeContext'
 
 interface ISize {
-  (fieldSize: SizeType, searchSize: SizeType, tableSize: SizeType): {
+  (
+    fieldSize: SizeType,
+    searchSize: SizeType,
+    tableSize: SizeType,
+  ): {
     searchSize: SizeType
     tableSize: SizeType
   }

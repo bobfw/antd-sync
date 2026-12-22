@@ -10,8 +10,8 @@ import {
 import { Card, CardProps, Empty } from 'antd'
 import clsx from 'clsx'
 import React from 'react'
-import { ArrayBase } from '../array-base'
 import { usePrefixCls } from '../__builtins__'
+import { ArrayBase } from '../array-base'
 import useStyle from './style'
 
 const isAdditionComponent = (schema: ISchema) => {
@@ -53,7 +53,7 @@ export const InternalArrayCards: ReactFC<CardProps> = observer((props) => {
   const schema = useFieldSchema()
   const dataSource = Array.isArray(field.value) ? field.value : []
   const prefixCls = usePrefixCls('formily-array-cards', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
 
   if (!schema) throw new Error('can not found schema object')
 
@@ -148,7 +148,7 @@ export const InternalArrayCards: ReactFC<CardProps> = observer((props) => {
     )
   }
 
-  return wrapSSR(
+  return (
     <ArrayBase>
       {renderEmpty()}
       {renderItems()}

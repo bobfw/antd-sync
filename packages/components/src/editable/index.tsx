@@ -5,8 +5,8 @@ import { Popover as AntdPopover } from 'antd'
 import { PopoverProps } from 'antd/lib/popover'
 import clsx from 'clsx'
 import React, { useLayoutEffect, useRef, useState } from 'react'
-import { BaseItem, IFormItemProps } from '../form-item'
 import { useClickAway, usePrefixCls } from '../__builtins__'
+import { BaseItem, IFormItemProps } from '../form-item'
 import useStyle from './style'
 
 const useParentPattern = () => {
@@ -56,8 +56,8 @@ const InternalEditable: ReactFC<IFormItemProps> = observer((props) => {
   const field = useField<Field>()
   const basePrefixCls = usePrefixCls()
   const prefixCls = usePrefixCls('formily-editable')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  const ref = useRef<boolean>()
+  const hashId = useStyle(prefixCls)
+  const ref = useRef<boolean | undefined>(undefined)
   const innerRef = useRef<HTMLDivElement>(null)
   const recover = () => {
     if (ref.current && !field?.errors?.length) {
@@ -113,7 +113,7 @@ const InternalEditable: ReactFC<IFormItemProps> = observer((props) => {
 
   ref.current = editable
 
-  return wrapSSR(
+  return (
     <div className={clsx(prefixCls, hashId)} ref={innerRef} onClick={onClick}>
       <div className={`${prefixCls}-content`}>
         <BaseItem {...props} {...itemProps}>
@@ -131,7 +131,7 @@ const Popover = observer((props: PopoverProps) => {
   const pattern = useParentPattern()
   const [open, setOpen] = useState(false)
   const prefixCls = usePrefixCls('formily-editable')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
   const closePopover = async () => {
     try {
       await field.form.validate(`${field.address}.*`)
@@ -147,7 +147,7 @@ const Popover = observer((props: PopoverProps) => {
   const openPopover = () => {
     setOpen(true)
   }
-  return wrapSSR(
+  return (
     <AntdPopover
       {...props}
       title={props.title || field.title}

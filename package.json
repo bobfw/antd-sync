@@ -5,93 +5,52 @@
     "type": "git",
     "url": "git+https://github.com/bobfw/antd-sync.git"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
-    "build": "formily-tpl build",
+    "build": "pnpm -r build",
     "build:docs": "dumi build",
-    "lint": "eslint .",
-    "prepare": "dumi setup",
-    "release": "lerna publish from-package --yes",
+    "lint": "oxlint",
+    "prepare": "dumi setup && husky",
+    "release": "pnpm -r publish --no-git-checks",
     "start": "dumi dev",
-    "test": "jest --coverage",
-    "test:prod": "jest --coverage --silent",
-    "preversion": "yarn install --ignore-engines && npm run build && npm run lint",
-    "version:alpha": "lerna version prerelease --preid alpha",
-    "version:beta": "lerna version prerelease --preid beta",
-    "version:major": "lerna version major",
-    "version:minor": "lerna version minor",
-    "version:patch": "lerna version patch",
-    "version:preminor": "lerna version preminor --preid beta",
-    "version:rc": "lerna version prerelease --preid rc"
+    "test": "vitest run --coverage",
+    "test:prod": "vitest run --coverage --silent",
+    "preversion": "pnpm install && pnpm build && pnpm lint && pnpm typecheck",
+    "version:alpha": "sh scripts/version.sh prerelease --preid alpha",
+    "version:beta": "sh scripts/version.sh prerelease --preid beta",
+    "version:major": "sh scripts/version.sh major",
+    "version:minor": "sh scripts/version.sh minor",
+    "version:patch": "sh scripts/version.sh patch",
+    "version:preminor": "sh scripts/version.sh preminor --preid beta",
+    "version:rc": "sh scripts/version.sh prerelease --preid rc",
+    "format": "oxfmt",
+    "typecheck": "tsrs --noEmit -p packages/components"
   },
   "lint-staged": {
-    "*.{ts,tsx,js}": [
-      "eslint --ext .ts,.tsx,.js",
-      "pretty-quick --staged"
+    "*.{ts,tsx,js,mjs}": [
+      "oxlint --fix",
+      "oxfmt"
     ],
-    "*.md": [
-      "pretty-quick --staged"
+    "*.{md,json,yml,yaml}": [
+      "oxfmt"
     ]
   },
-  "config": {
-    "ghooks": {
-      "pre-commit": "lint-staged",
-      "commit-msg": "commitlint --edit"
-    }
-  },
-  "resolutions": {
-    "rollup-plugin-typescript2": "^0.34.1"
-  },
   "devDependencies": {
-    "@ant-design/icons": "^6.1.0",
-    "@commitlint/cli": "^17.3.0",
-    "@commitlint/config-conventional": "^17.3.0",
-    "@commitlint/prompt-cli": "^17.3.0",
-    "@formily/template": "^1.0.0-alpha.21",
-    "@testing-library/jest-dom": "^5.0.0",
-    "@types/fs-extra": "^9.0.13",
-    "@types/jest": "^24.0.18",
-    "@types/node": "^18.11.9",
-    "@types/react": "^18.0.25",
-    "@types/react-dom": "^18.0.9",
-    "@typescript-eslint/eslint-plugin": "^5.44.0",
-    "@typescript-eslint/parser": "^5.44.0",
-    "antd": "^6.1.2",
-    "cross-env": "^7.0.3",
-    "dumi": "^2.4.21",
-    "eslint": "^8.28.0",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-import": "^2.13.0",
-    "eslint-plugin-markdown": "^3.0.0",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-prettier": "^4.2.1",
-    "eslint-plugin-promise": "^6.1.1",
-    "eslint-plugin-react": "^7.14.2",
-    "eslint-plugin-react-hooks": "^4.2.0",
-    "fs-extra": "^10.1.0",
-    "ghooks": "^2.0.4",
-    "glob": "^8.0.3",
-    "jest": "^26.0.0",
-    "jest-codemods": "^0.19.1",
-    "jest-dom": "^3.1.2",
-    "jest-localstorage-mock": "^2.3.0",
-    "jest-styled-components": "6.3.3",
-    "jest-watch-lerna-packages": "^1.1.0",
-    "lerna": "^6.0.0",
-    "lint-staged": "^15.2.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dumi": "^2.4.59",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "mfetch": "^0.2.27",
-    "prettier": "^2.2.1",
-    "pretty-format": "^29.3.1",
-    "pretty-quick": "^4.0.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "rimraf": "^3.0.0",
-    "staged-git-files": "^1.1.2",
-    "ts-jest": "^26.0.0",
-    "ts-node": "^10.9.1",
-    "typescript": "^5"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsrs": "^7.1.0",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "yarn@1.22.22"
+  "packageManager": "pnpm@12.30.1"
 }

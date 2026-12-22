@@ -1,47 +1,23 @@
-name: Node CI
+name: CI
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
   pull_request:
-    branches:
-      - master
+    branches: [master]
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
-    if: contains(github.event.head_commit.message, 'chore(versions)') == false
-    strategy:
-      matrix:
-        node_version: [14.x]
-        os: [ubuntu-latest]
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
-      - name: Use Node.js ${{ matrix.node_version }}
-        uses: actions/setup-node@v1
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node_version }}
-
-      - run: yarn -v
-      - run: yarn --ignore-engines
-      - name: ESlint
-        uses: reviewdog/action-eslint@v1
-        with:
-          reporter: github-check
-          eslint_flags: '.'
-      - run: yarn build
-      - run: yarn test:prod
-        env:
-          CI: true
-          HEADLESS: false
-          PROGRESS: none
-          NODE_ENV: test
-          NODE_OPTIONS: --max_old_space_size=4096
-
-      # - name: Upload coverage to Codecov
-      #   uses: codecov/codecov-action@v1
-      #   with:
-      #     token: ${{ secrets.CODECOV_TOKEN }}
-      #     fail_ci_if_error: true
-      #     verbose: true
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test:prod

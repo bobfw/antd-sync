@@ -75,8 +75,8 @@ export const FormButtonGroup: ComposedButtonGroup = ({
           align === 'left'
             ? 'flex-start'
             : align === 'right'
-            ? 'flex-end'
-            : 'center',
+              ? 'flex-end'
+              : 'center',
         display: 'flex',
       }}
     >
@@ -119,7 +119,7 @@ FormButtonGroup.Sticky = ({
   const ref = useRef(null)
   const [color, setColor] = useState('transparent')
   const prefixCls = usePrefixCls('formily-button-group')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const hashId = useStyle(prefixCls)
 
   useLayoutEffect(() => {
     if (ref.current) {
@@ -129,7 +129,7 @@ FormButtonGroup.Sticky = ({
       }
     }
   })
-  return wrapSSR(
+  return (
     <StickyBox
       {...props}
       className={clsx(`${prefixCls}-sticky`, hashId, props.className)}
@@ -148,8 +148,8 @@ FormButtonGroup.Sticky = ({
             align === 'left'
               ? 'flex-start'
               : align === 'right'
-              ? 'flex-end'
-              : 'center',
+                ? 'flex-end'
+                : 'center',
         }}
       >
         {props.children}
